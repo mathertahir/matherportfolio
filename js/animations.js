@@ -21,11 +21,11 @@
   function hero() {
     gsap.timeline()
       .from('.word > span', { yPercent: 110, stagger: 0.09, duration: 1 })
-      .from('.hero-in', { y: 22, autoAlpha: 0, stagger: 0.08 }, '-=.6')
-      .from('.plate', { scale: 0.86, autoAlpha: 0, duration: 1.1 }, 0.1)
-      .from('.cutout img', { yPercent: 22, autoAlpha: 0, duration: 1.2 }, 0.3)
-      .from('.badge', { scale: 0.5, autoAlpha: 0, stagger: 0.07, ease: 'back.out(1.8)' }, 0.8)
-      .from('.term', { y: 40, autoAlpha: 0 }, 1.1);
+      .from('.hero-in', { y: 22, opacity: 0, stagger: 0.08 }, '-=.6')
+      .from('.plate', { scale: 0.86, opacity: 0, duration: 1.1 }, 0.1)
+      .from('.cutout img', { yPercent: 22, opacity: 0, duration: 1.2 }, 0.3)
+      .from('.badge', { scale: 0.5, opacity: 0, stagger: 0.07, ease: 'back.out(1.8)' }, 0.8)
+      .from('.term', { y: 40, opacity: 0 }, 1.1);
 
     // Badges bob on the list item, so this never fights the entrance above.
     gsap.utils.toArray('.float').forEach((el, i) => {
@@ -74,23 +74,23 @@
     const lines = el.innerHTML.split('\n');
     el.innerHTML = lines.map((l) => `<span class="block">${l}</span>`).join('');
     gsap.timeline({ repeat: -1, repeatDelay: 3.5, delay: 1.8 })
-      .fromTo(el.children, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05, stagger: 0.9, ease: 'none' });
+      .fromTo(el.children, { opacity: 0 }, { opacity: 1, duration: 0.05, stagger: 0.9, ease: 'none' });
   }
 
   /* ---------- Shared reveals ---------- */
   function sections() {
-    gsap.set('.rise', { y: 26, autoAlpha: 0 });
+    gsap.set('.rise', { y: 26, opacity: 0 });
     ScrollTrigger.batch('.rise', {
       start: 'top 90%', once: true,
-      onEnter: (els) => gsap.to(els, { y: 0, autoAlpha: 1, stagger: 0.09, clearProps: 'transform' }),
+      onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, stagger: 0.09, clearProps: 'transform' }),
     });
     gsap.utils.toArray('.stagger').forEach((list) => {
-      gsap.from(list.children, { y: 34, autoAlpha: 0, stagger: 0.1, clearProps: 'transform', scrollTrigger: whenSeen(list) });
+      gsap.from(list.children, { y: 34, opacity: 0, stagger: 0.1, clearProps: 'transform', scrollTrigger: whenSeen(list) });
     });
     gsap.utils.toArray('.skill').forEach((card) => {
       gsap.timeline({ scrollTrigger: whenSeen(card, 'top 88%') })
-        .from(card, { y: 30, autoAlpha: 0, clearProps: 'transform' })
-        .from(card.querySelectorAll('.chip'), { scale: 0.8, autoAlpha: 0, stagger: 0.03, duration: 0.4, clearProps: 'all' }, '-=.45');
+        .from(card, { y: 30, opacity: 0, clearProps: 'transform' })
+        .from(card.querySelectorAll('.chip'), { scale: 0.8, opacity: 0, stagger: 0.03, duration: 0.4, clearProps: 'all' }, '-=.45');
     });
   }
 
@@ -107,13 +107,13 @@
     gsap.utils.toArray('.job').forEach((job) => {
       gsap.timeline({ scrollTrigger: whenSeen(job, 'top 80%') })
         .from(job.querySelector('.node'), { scale: 0, ease: 'back.out(2.2)', duration: 0.6 })
-        .from(job.querySelector('article'), { x: 36, autoAlpha: 0, clearProps: 'transform' }, 0.05);
+        .from(job.querySelector('article'), { x: 36, opacity: 0, clearProps: 'transform' }, 0.05);
     });
   }
 
   function projects() {
     gsap.utils.toArray('.project').forEach((card) => {
-      gsap.from(card, { y: 48, autoAlpha: 0, duration: 0.9, clearProps: 'transform', scrollTrigger: whenSeen(card, 'top 88%') });
+      gsap.from(card, { y: 48, opacity: 0, duration: 0.9, clearProps: 'transform', scrollTrigger: whenSeen(card, 'top 88%') });
     });
     gsap.from('.bar', { scaleY: 0, transformOrigin: '50% 100%', stagger: 0.07, scrollTrigger: whenSeen('#p-pronostik', 'top 60%') });
     gsap.from('.ring', { strokeDasharray: '0 239', duration: 1.4, scrollTrigger: whenSeen('#p-pronostik', 'top 60%') });

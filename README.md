@@ -43,8 +43,14 @@ assets/images/          portrait and social preview image
 
 The form validates, but it does not send until you connect a service. Until then it tells visitors that nothing was sent and offers their own email app.
 
-1. Create a form at a service such as Formspree, or use your own API route.
-2. Open `js/contact.js` and paste the URL into `FORM_ENDPOINT`.
+Option A, Gmail through Google Apps Script:
+
+1. Paste `google-apps-script/Code.gs` into a new project at script.google.com.
+2. Run `testEmail` once and approve the permission.
+3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
+4. Paste the web app URL (it ends in `/exec`) into `FORM_ENDPOINT` in `js/contact.js`.
+
+Option B: create a form at a service such as Formspree, or use your own API route, and paste its URL into `FORM_ENDPOINT`.
 
 The endpoint receives a JSON POST with `name`, `email`, `subject` and `message`.
 
